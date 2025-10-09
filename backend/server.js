@@ -33,18 +33,6 @@ app.use("/api/patients", patientRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/prescriptions", prescriptionRoutes);
 
-/* ------------------- RELATIONSHIPS ------------------- */
-// It's good practice to keep all associations in one place.
-// The associations are already defined in the model files, but
-// including them here ensures they are loaded when the server starts.
-Doctor.hasMany(Patient, { foreignKey: "doctorId" });
-Patient.belongsTo(Doctor, { foreignKey: "doctorId" });
-
-Doctor.hasMany(Appointment, { foreignKey: "doctorId" });
-Appointment.belongsTo(Doctor, { foreignKey: "doctorId" });
-
-Patient.hasMany(Appointment, { foreignKey: "patientId" });
-Appointment.belongsTo(Patient, { foreignKey: "patientId" });
 
 /* ------------------- DB SYNC + SERVER ------------------- */
 sequelize

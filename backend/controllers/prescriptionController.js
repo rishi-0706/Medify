@@ -23,7 +23,7 @@ export const createPrescription = async (req, res) => {
 export const getPrescriptions = async (req, res) => {
   try {
     const prescriptions = await Prescription.findAll({
-      where: { doctorId: req.doctor.id },
+      where: { doctorId: req.doctor.id},
       include: [{ model: Patient, attributes: ["id", "name"] }],
     });
     res.json(prescriptions);
